@@ -1,6 +1,6 @@
 Name:           nuxwdog
 Version:        1.0.1
-Release:        8%{?dist}
+Release:        11%{?dist}
 Summary:        Watchdog server to start and stop processes, and prompt for passwords
 # The entire source code is LGPLv2 except for the perl module, which is GPL+ or Artistic
 License:        LGPLv2 and (GPL+ or Artistic)
@@ -24,6 +24,8 @@ Obsoletes:      nuxwdog-client
 Obsoletes:      nuxwdog-client-perl
 
 Source0:        https://fedorahosted.org/released/nuxwdog/%{name}-%{version}.tar.gz
+Patch0:         nuxwdog-1214838-null-term.patch
+Patch1:         nuxwdog-1214838-systemd.patch
 
 # Note: there is an rpmlint warning about Nuxwdogclient.so being a private-shared-object-provide
 # This would ordinarily be fixed by calling the macro perl_default_filter, but 
@@ -65,6 +67,8 @@ server.
 
 %prep
 %setup -q -n %{name}-%{version}
+%patch0 -p0
+%patch1 -p0
 
 %build
 ant \
@@ -132,6 +136,16 @@ rm -rf %{buildroot}
 %{_jnidir}/*
 
 %changelog
+* Mon May  11 2015 Ade Lee <alee@redhat.com> 1.0.1-11
+- Resolves: rhbz#1214838 - Fixes for null termination, systemd support
+
+* Tue Sep 30 2014 Ade Lee <alee@redhat.com> - 1.0.1-10
+- Resolves: rhbz#1117072 -  ppc64le is missing from ExcludeArch
+- reverted the previous change.  ppc64le now removed from ExcludeArch
+
+* Wed Aug 13 2014 Ade Lee <alee@redhat.com> - 1.0.1-9
+- Resolves: rhbz#1117072 -  ppc64le is missing from ExcludeArch
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.0.1-8
 - Mass rebuild 2013-12-27
 
