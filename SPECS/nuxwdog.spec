@@ -1,6 +1,6 @@
 Name:           nuxwdog
-Version:        1.0.1
-Release:        11%{?dist}
+Version:        1.0.3
+Release:        2%{?dist}
 Summary:        Watchdog server to start and stop processes, and prompt for passwords
 # The entire source code is LGPLv2 except for the perl module, which is GPL+ or Artistic
 License:        LGPLv2 and (GPL+ or Artistic)
@@ -24,16 +24,10 @@ Obsoletes:      nuxwdog-client
 Obsoletes:      nuxwdog-client-perl
 
 Source0:        https://fedorahosted.org/released/nuxwdog/%{name}-%{version}.tar.gz
-Patch0:         nuxwdog-1214838-null-term.patch
-Patch1:         nuxwdog-1214838-systemd.patch
 
 # Note: there is an rpmlint warning about Nuxwdogclient.so being a private-shared-object-provide
 # This would ordinarily be fixed by calling the macro perl_default_filter, but 
 # this disables rpms file coloring and makes the package fail multilib tests.
-
-%if 0%{?rhel}
-ExcludeArch: ppc ppc64 s390 s390x
-%endif
 
 %description
 The nuxwdog package supplies the nuxwdog watchdog daemon, 
@@ -67,8 +61,6 @@ server.
 
 %prep
 %setup -q -n %{name}-%{version}
-%patch0 -p0
-%patch1 -p0
 
 %build
 ant \
@@ -136,8 +128,15 @@ rm -rf %{buildroot}
 %{_jnidir}/*
 
 %changelog
-* Mon May  11 2015 Ade Lee <alee@redhat.com> 1.0.1-11
-- Resolves: rhbz#1214838 - Fixes for null termination, systemd support
+* Wed Jun 17 2015 Ade Lee <alee@redhat.com> 1.0.3-2
+- Resolves: rhbz#1229817 - Re-enable builds for ppc64/ppc64le/s390x
+
+* Sun May 10 2015 Ade Lee <alee@redhat.com> 1.0.3-1
+- Add systemd support
+
+* Wed Apr 22 2015 Ade Lee <alee@redhat.com> 1.0.2-1
+- Allow passwords to be retrieved post-init phase
+- Fix null termination issue on returned stored passwords
 
 * Tue Sep 30 2014 Ade Lee <alee@redhat.com> - 1.0.1-10
 - Resolves: rhbz#1117072 -  ppc64le is missing from ExcludeArch
@@ -184,7 +183,7 @@ rm -rf %{buildroot}
 - Remove old encryption scheme
 - Store passwords in kernel keyring
 
-* Wed Dec 16 2010 Ade Lee <alee@redhat.com> 1.0.0-13
+* Thu Dec 16 2010 Ade Lee <alee@redhat.com> 1.0.0-13
 - Resolves: #643546 - [RFE] Add nuxwdog to RHEL.
 
 * Wed Dec 15 2010 Ade Lee <alee@redhat.com> 1.0.0-12
