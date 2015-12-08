@@ -1,6 +1,6 @@
 Name:           nuxwdog
 Version:        1.0.3
-Release:        2%{?dist}
+Release:        4%{?dist}
 Summary:        Watchdog server to start and stop processes, and prompt for passwords
 # The entire source code is LGPLv2 except for the perl module, which is GPL+ or Artistic
 License:        LGPLv2 and (GPL+ or Artistic)
@@ -49,7 +49,7 @@ nuxwdog watchdog server.
 %package client-java
 Group:        System Environment/Libraries
 Summary:      Nuxwdog Watchdog client JNI Package
-Requires:     java >= 1:1.6.0
+Requires:     java-headless >= 1:1.6.0
 Requires:     jpackage-utils
 Requires:     %{name} = %{version}-%{release}
 
@@ -128,6 +128,9 @@ rm -rf %{buildroot}
 %{_jnidir}/*
 
 %changelog
+* Wed Nov 18 2015 Ade Lee <alee@redhat.com> 1.0.3-4
+- Resolves: rhbz#1283338 - Use java-headless instead
+
 * Wed Jun 17 2015 Ade Lee <alee@redhat.com> 1.0.3-2
 - Resolves: rhbz#1229817 - Re-enable builds for ppc64/ppc64le/s390x
 
