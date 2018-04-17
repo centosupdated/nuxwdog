@@ -1,6 +1,7 @@
 Name:           nuxwdog
 Version:        1.0.3
-Release:        7%{?dist}
+#Release:        5.1%{?dist}
+Release:        5.1.el7_4
 Summary:        Watchdog server to start and stop processes, and prompt for passwords
 # The entire source code is LGPLv2 except for the perl module, which is GPL+ or Artistic
 License:        LGPLv2 and (GPL+ or Artistic)
@@ -142,11 +143,9 @@ rm -rf %{buildroot}
 %exclude %dir %{perl_vendorarch}/auto/
 
 %changelog
-* Wed Jan 17 2018 Ade Lee <alee@redhat.com> 1.0.3-7
-- Resolves: 1534030 - add option to set process uid
-
-* Thu Nov 2 2017 Ade Lee <alee@redhat.com> 1.0.3-6
+* Tue Feb 13 2018 Ade Lee <alee@redhat.com> 1.0.3-5.1
 - Resolves: rhbz#1503753 - nuxwdog is cutting off long ExeArgs
+- Resolves: rhbz#1534030 - add option to set process uid
 
 * Fri Jun 24 2016 Ade Lee <alee@redhat.com> 1.0.3-5
 - Resolves: rhbz#1283272 - Move perl bindings to a subpackage
