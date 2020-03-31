@@ -1,6 +1,6 @@
 Name:           nuxwdog
-Version:        1.0.3
-Release:        8%{?dist}
+Version:        1.0.5
+Release:        1%{?dist}
 Summary:        Watchdog server to start and stop processes, and prompt for passwords
 # The entire source code is LGPLv2 except for the perl module, which is GPL+ or Artistic
 License:        LGPLv2 and (GPL+ or Artistic)
@@ -22,10 +22,7 @@ Requires:       nss
 Requires:       keyutils-libs
 Obsoletes:      nuxwdog-client
 
-Source0:        https://fedorahosted.org/released/nuxwdog/%{name}-%{version}.tar.gz
-Patch0:         nuxwdog-Allow-unlimited-conf-line-length.patch
-Patch1:         nuxwdog-set-uid.patch
-Patch2:         nuxwdog-heisen-memory-bug.patch
+Source0:        https://github.com/dogtagpki/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 # Note: there is an rpmlint warning about Nuxwdogclient.so being a private-shared-object-provide
 # This would ordinarily be fixed by calling the macro perl_default_filter, but 
@@ -71,9 +68,6 @@ The nuxwdog-client-perl package contains a perl interface to nuxwdog.
 
 %prep
 %setup -q -n %{name}-%{version}
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
 
 %build
 ant \
@@ -144,6 +138,11 @@ rm -rf %{buildroot}
 %exclude %dir %{perl_vendorarch}/auto/
 
 %changelog
+* Mon Aug 05 2019 Dogtag Team <pki-devel@redhat.com> 1.0.5-1
+- Resolves: rhbz #1509040 - nuxwdog spec file has outdated
+  source for tarballs (dmoluguw)
+- Rebase to upstream nuxwdog 1.0.5-1
+
 * Mon Aug 20 2018 Dogtag Team <pki-devel@redhat.com> 1.0.3-8
 - Resolves: rhbz #1615617 - nuxwdog systemd - memory error
   when starting subCA (dmoluguw)
